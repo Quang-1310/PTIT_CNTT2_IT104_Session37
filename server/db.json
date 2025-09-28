@@ -1,0 +1,22 @@
+{
+  "studens": [
+    {
+      "id": "1",
+      "name": "Lê Văn Cường",
+      "age": 18,
+      "grade": "10A2"
+    },
+    {
+      "id": "2",
+      "name": "Lê Văn Bình",
+      "age": 19,
+      "grade": "10A3"
+    },
+    {
+      "id": "3",
+      "name": "Lê Văn An",
+      "age": 20,
+      "grade": "10A4"
+    }
+  ]
+}

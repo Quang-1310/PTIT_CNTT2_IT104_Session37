@@ -22,22 +22,42 @@ const StudentForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit })
   const [age, setAge] = useState(initial.age ?? 16);
   const [grade, setGrade] = useState(initial.grade ?? '');
 
+  const [error, setError] = React.useState<Record<string, string>>({});
+
+
   useEffect(() => {
     setName(initial.name ?? '');
     setAge(initial.age ?? 16);
     setGrade(initial.grade ?? '');
   }, [initial, open]);
 
+  const validate = () => {
+    const newErrors: Record<string, string> = {};
+    if(!name.trim()){
+      newErrors.name = "Name không được để trống"
+    }
+    if(age === 0){
+      newErrors.age = "Tuổi không được bỏ trống"
+    }
+    if(!grade.trim()){
+      newErrors.grade = "Grade không được bỏ trống"
+    }
+    return newErrors
+  }
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name.trim()) return;
+    const newErrors = validate();
+    if(Object.keys(newErrors).length > 0){
+      setError(newErrors);
+      return;
+    }
     onSubmit({
       id: initial.id,
       name: name.trim(),
       age: Number(age),
       grade: grade.trim(),
     });
-    // do not close here if you want parent to decide; we'll close after onSubmit in demo
   };
 
   return (
@@ -50,8 +70,10 @@ const StudentForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit })
             value={name}
             onChange={(e) => setName(e.target.value)}
             fullWidth
-            required
             autoFocus
+            error={!!error.name}
+            helperText={error.name}
+
           />
           <TextField
             label="Age"
@@ -59,7 +81,9 @@ const StudentForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit })
             value={age}
             onChange={(e) => setAge(Number(e.target.value))}
             fullWidth
-            inputProps={{ min: 1 }}
+            error={!!error.age}
+            helperText={error.age}
+
           />
           <TextField
             label="Grade"
@@ -67,6 +91,9 @@ const StudentForm: React.FC<Props> = ({ open, initial = {}, onClose, onSubmit })
             onChange={(e) => setGrade(e.target.value)}
             fullWidth
             placeholder="e.g. 10A1"
+            error={!!error.grade}
+            helperText={error.grade}
+
           />
         </DialogContent>
 

@@ -24,7 +24,7 @@ const StudentItem: React.FC<Props> = ({ student, onEdit, onDelete }) => {
         </div>
 
         <div className="flex items-center gap-2">
-          <IconButton size="small" onClick={() => onEdit(student)} aria-label="edit">
+          <IconButton size="small" aria-label="edit"  onClick={() => onEdit(student)}>
             <Edit fontSize="small" />
           </IconButton>
           <IconButton
